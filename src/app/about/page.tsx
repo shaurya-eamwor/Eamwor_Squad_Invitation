@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Reveal } from "@/components/reveal";
+export const metadata: Metadata = { title: "The crew" };
+
+export default function AboutPage() {
+  return <main className="inner-page shell"><div className="page-hero"><div className="eyebrow"><span className="pulse-dot" /> THE INNER CIRCLE <span className="eyebrow-rule" /></div><h1>Small group.<br /><span className="text-muted">Significant impact.</span></h1><p>Keep the circle close. Make sure every voice gets heard and every builder gets their hands on the code.</p></div><Reveal className="statement-panel"><span className="panel-index">WHY WE EXIST / 01</span><h2>Code gets better<br />when we build <span className="accent">together.</span></h2><p>Big clubs can make it easy to sit back and watch. EamWor stays intentionally small, so everyone has room to contribute, ask questions, and grow through real work.</p></Reveal><section className="values-grid">{[{ n: "01", title: "Everyone builds", body: "Every member gets a meaningful piece of the project and a chance to own it." }, { n: "02", title: "Learn in the open", body: "Share the work, the questions, and the fixes. Good reviews help the whole crew." }, { n: "03", title: "Ship the thing", body: "We aim for running software and portfolio-ready outcomes, not just a slide deck." }].map((item) => <Reveal className="value-card" key={item.n}><span>PRINCIPLE / {item.n}</span><h3>{item.title}</h3><p>{item.body}</p></Reveal>)}</section><div className="page-cta"><h2>Ready to make<br /><span className="text-muted">something useful?</span></h2><Link className="button button-primary" href="/join">Meet your crew <span aria-hidden="true">↗</span></Link></div></main>;
+}
