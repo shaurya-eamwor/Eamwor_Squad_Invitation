@@ -1,0 +1,172 @@
+.particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  z-index: 10;
+}
+
+.hero-content > * {
+  animation: hero-enter 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-content > :nth-child(1) { animation-delay: 40ms; }
+.hero-content > :nth-child(2) { animation-delay: 120ms; }
+.hero-content > :nth-child(3) { animation-delay: 200ms; }
+.hero-content > :nth-child(4) { animation-delay: 280ms; }
+.hero-content > :nth-child(5) { animation-delay: 360ms; }
+
+.hero-visual {
+  animation: visual-enter 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -55%;
+  width: 30%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transition: left 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  left: 125%;
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button:focus-visible,
+.text-link:focus-visible,
+.desktop-nav a:focus-visible,
+.round-link:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 4px;
+}
+
+.desktop-nav a {
+  position: relative;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 1px;
+  background: var(--acid);
+  transition: right 220ms ease;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after {
+  right: 0;
+}
+
+.text-link span,
+.project-cross,
+.round-link {
+  transition: transform 220ms ease, color 220ms ease, background 220ms ease;
+}
+
+.text-link:hover span {
+  display: inline-block;
+  transform: translateX(4px);
+}
+
+.track-card,
+.value-card,
+.tool-card,
+.process-card {
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.track-card:hover,
+.value-card:hover,
+.tool-card:hover {
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.24), 0 0 26px rgba(175, 228, 84, 0.055);
+}
+
+.value-card:hover,
+.tool-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 243, 107, 0.34);
+}
+
+.project-row:hover .project-cross {
+  transform: translate(3px, -3px);
+}
+
+.reveal {
+  transition-duration: 720ms;
+}
+
+.track-card.reveal:nth-child(2),
+.tool-card.reveal:nth-child(2),
+.value-card.reveal:nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.track-card.reveal:nth-child(3),
+.tool-card.reveal:nth-child(3),
+.value-card.reveal:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.track-card.reveal:nth-child(4),
+.value-card.reveal:nth-child(4) {
+  transition-delay: 270ms;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes visual-enter {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > *,
+  .hero-visual {
+    animation: none;
+  }
+
+  .button,
+  .button::after,
+  .desktop-nav a::after,
+  .track-card,
+  .value-card,
+  .tool-card,
+  .process-card,
+  .reveal {
+    transition: none !important;
+  }
+}

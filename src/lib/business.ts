@@ -1,14 +1,14 @@
 export const business = {
   name: "EamWor Squad",
   shortName: "EAMWOR",
-  descriptor: "Student builders. Real systems.",
+  descriptor: "AI directed by people. Built for real outcomes.",
   email: "",
   context:
-    "EamWor Squad is a student-run, collaborative Python and machine-learning build group. It intentionally stays small (4–7 builders) so every member contributes code. The crew learns by building production-minded portfolio projects: intelligent automation and scrapers, FastAPI/Flask microservice APIs, data analysis with Pandas/NumPy/scikit-learn, and machine-learning or computer-vision modules. It values practical peer reviews, GitHub branches and pull requests, weekend build sessions, and supportive learning for beginners through experienced students. It is not a commercial consultancy or a paid enterprise service. Applicants can apply to join the squad and suggest project ideas.",
+    "EamWor Squad is a student-run AI-directed building crew. People explain the outcome they want, manage the work, and direct AI tools through the build. AI helps with research, planning, scaffolding, first-pass implementation, integration, and repetitive technical work. People stay responsible for the brief, priorities, review, verification, and decisions about what ships. The crew uses Python, APIs, data systems, and machine learning to build useful portfolio projects such as intelligent automation, AI workflow copilots, decision-support tools, and conversational products. It values clear specifications, thoughtful AI orchestration, peer review, and responsible verification. Beginners and experienced students are welcome.",
 };
 
 export const tracks = [
-  { id: "01", title: "Python systems", detail: "Automation, async workflows, and reliable backend services.", tags: ["Python", "FastAPI", "Automation"] },
-  { id: "02", title: "Data intelligence", detail: "Turn raw data into useful signals, models, and clear decisions.", tags: ["Pandas", "NumPy", "scikit-learn"] },
-  { id: "03", title: "Machine learning", detail: "Explore prediction, classification, and computer vision together.", tags: ["Models", "Computer vision", "Deep learning"] },
+  { id: "01", title: "AI workflow systems", detail: "Describe a process, direct an agent through it, and review each useful outcome.", tags: ["Agents", "Automation", "Human review"] },
+  { id: "02", title: "AI product prototypes", detail: "Shape helpful copilots and tools around real user needs and clear boundaries.", tags: ["Product thinking", "APIs", "User intent"] },
+  { id: "03", title: "Data and decision tools", detail: "Use AI to help turn complex information into transparent, checkable signals.", tags: ["Data", "Models", "Verification"] },
 ];

@@ -11,7 +11,7 @@ export const maxDuration = 15;
 const applicationSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.email().max(254),
-  experience: z.enum(["beginner", "growing", "experienced"]),
+  experience: z.enum(["learning", "comfortable", "coordinating"]),
   message: z.string().trim().min(10).max(3000),
   website: z.string().max(0).optional(),
 });
