@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js and build output
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment files and secrets
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+*.apikey
+*.api-key
+*API_KEY*
+*api_key*
+*API_TOKEN*
+*api_token*
+*SECRET*
+*secret*
+secrets/
+credentials/
+*.credentials
+
+# Logs and local tooling
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.vercel/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
