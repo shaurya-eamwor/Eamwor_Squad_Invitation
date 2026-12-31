@@ -5,9 +5,9 @@ A Next.js App Router site for EamWor. The site introduces two ideas in explorati
 ## Run locally
 
 ```bash
-pnpm install
+npm ci
 cp .env.example .env.local
-pnpm dev
+npm run dev
 ```
 
 The public pages work without credentials. The application API returns a friendly unavailable response until its services are configured.
