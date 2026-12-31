@@ -11,6 +11,7 @@ export const maxDuration = 15;
 const introductionSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.email().max(254),
+  subject: z.string().trim().min(4).max(120).regex(/^[^\r\n]+$/),
   perspective: z.enum(["business_money", "ai_workflows", "project_management", "system_design", "other"]),
   experience: z.enum(["learning", "comfortable", "coordinating"]),
   message: z.string().trim().min(10).max(3000),
@@ -55,14 +56,15 @@ export async function POST(request: Request) {
   const resend = new Resend(resendKey);
   const safeName = htmlEscape(introduction.name);
   const safeEmail = htmlEscape(introduction.email);
+  const safeSubject = htmlEscape(introduction.subject);
   const safeMessage = htmlEscape(introduction.message).replace(/\r?\n/g, "<br />");
   const received = await resend.emails.send({
     from: sender,
     to: recipient,
     replyTo: introduction.email,
-    subject: `EamWor introduction — ${introduction.name}`,
-    html: `<h2>New introduction</h2><p><b>Name:</b> ${safeName}<br /><b>Email:</b> ${safeEmail}<br /><b>Perspective:</b> ${introduction.perspective.replaceAll("_", " ")}<br /><b>AI workflow experience:</b> ${introduction.experience}</p><p><b>What they would like to explore:</b></p><p>${safeMessage}</p>`,
-    text: `New introduction\nName: ${introduction.name}\nEmail: ${introduction.email}\nPerspective: ${introduction.perspective.replaceAll("_", " ")}\nAI workflow experience: ${introduction.experience}\n\nWhat they would like to explore:\n${introduction.message}`,
+    subject: `EamWor message: ${introduction.subject}`,
+    html: `<h2>New message for Shaurya Maan</h2><p><b>Name:</b> ${safeName}<br /><b>Email:</b> ${safeEmail}<br /><b>Subject:</b> ${safeSubject}<br /><b>Perspective:</b> ${introduction.perspective.replaceAll("_", " ")}<br /><b>AI workflow experience:</b> ${introduction.experience}</p><p><b>Message:</b></p><p>${safeMessage}</p>`,
+    text: `New message for Shaurya Maan\nName: ${introduction.name}\nEmail: ${introduction.email}\nSubject: ${introduction.subject}\nPerspective: ${introduction.perspective.replaceAll("_", " ")}\nAI workflow experience: ${introduction.experience}\n\nMessage:\n${introduction.message}`,
   });
   if (received.error) return NextResponse.json({ error: "We couldn’t deliver your introduction right now. Please try again." }, { status: 502 });
 
@@ -71,7 +73,7 @@ export async function POST(request: Request) {
     await qstash.publishJSON({
       url: `${appUrl.replace(/\/$/, "")}/api/respond`,
       delay: "60s",
-      body: { name: introduction.name, email: introduction.email, message: introduction.message, perspective: introduction.perspective, experience: introduction.experience },
+      body: { name: introduction.name, email: introduction.email, subject: introduction.subject, message: introduction.message, perspective: introduction.perspective, experience: introduction.experience },
     });
   } catch {
     return NextResponse.json({ error: "We received your note, but couldn’t schedule the confirmation email. Please email Shaurya directly." }, { status: 502 });

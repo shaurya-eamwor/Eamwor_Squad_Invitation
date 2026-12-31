@@ -29,12 +29,12 @@ export function ParticleField() {
       canvas!.style.width = `${width}px`;
       canvas!.style.height = `${height}px`;
       context!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(72, Math.max(26, Math.round((width * height) / 24000)));
+      const count = Math.min(96, Math.max(36, Math.round((width * height) / 18000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: (Math.random() - 0.5) * 0.2,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.3,
         radius: 0.8 + Math.random() * 1.1,
         phase: Math.random() * Math.PI * 2,
       }));

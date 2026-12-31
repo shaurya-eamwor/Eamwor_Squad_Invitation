@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ParticleField /><SiteHeader />{children}<footer className="site-footer"><Link href="/" className="footer-wordmark">EAMWOR / SQUAD</Link><span>People + AI, directed with care.</span><div className="footer-contact"><a href={`mailto:${business.email}`}>Email Shaurya ↗</a><a href={business.youtubeUrl} target="_blank" rel="noreferrer">YouTube ↗</a></div><span>© {new Date().getFullYear()} EamWor</span></footer></body></html>;
+  return <html lang="en"><body><ParticleField /><SiteHeader />{children}<footer className="site-footer"><Link href="/" className="footer-wordmark">EAMWOR / SQUAD</Link><span>People + AI, directed with care.</span><div className="footer-contact"><Link href="/join">Email Shaurya ↗</Link><a href={business.youtubeUrl} target="_blank" rel="noreferrer">YouTube ↗</a></div><span>© {new Date().getFullYear()} EamWor</span></footer></body></html>;
 }
 
 import Link from "next/link";
