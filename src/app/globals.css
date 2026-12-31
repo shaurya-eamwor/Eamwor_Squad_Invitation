@@ -6,3 +6,15 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 .footer-contact{display:flex;align-items:center;gap:20px}.footer-contact a{transition:color .2s}.footer-contact a:hover{color:var(--acid)}
 @media(max-width:700px){.footer-contact{gap:16px}}
+/* Comfortable reading sizes and input text for low-vision visitors. */
+body{font-size:17px;line-height:1.75}
+.hero-copy,.intro-copy p,.page-hero>p,.track-card p,.statement-panel p,.value-card p,.tool-card p,.workflow-panel p,.project-copy p,.section-aside,.process-card p,.join-aside>p{font-size:16px;line-height:1.8}
+.desktop-nav a,.text-link{font-size:14px}
+.button{font-size:14px}
+.button-small{font-size:13px}
+.eyebrow,.project-kind,.section-code,.track-top,.manifesto-kicker,.hero-note,.visual-label,.coord,.hero-index,.panel-index,.value-card>span,.tool-index,.tool-check,.form-heading,.intake-form label,.form-status,.aside-status,.process-num,.project-id{font-size:12px;line-height:1.6}
+.tag{font-size:11px}
+.intake-form input,.intake-form textarea,.intake-form select{font-size:16px;line-height:1.55}
+.form-email-note{font-size:14px;line-height:1.7;color:#a4ada7}
+.site-footer{font-size:12px;line-height:1.6}
+@media(max-width:700px){.button-small{font-size:13px}.hero-note,.hero-index,.visual-label,.coord{font-size:10px}.site-footer{font-size:12px}}
