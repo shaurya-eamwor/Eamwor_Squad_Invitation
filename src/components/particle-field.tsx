@@ -44,11 +44,12 @@ export function ParticleField() {
     function draw(time: number) {
       context!.clearRect(0, 0, width, height);
       if (pointer.x > 0 && pointer.y > 0) {
-        const glow = context!.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 190);
-        glow.addColorStop(0, "rgba(157, 231, 70, 0.085)");
+        const glow = context!.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 210);
+        glow.addColorStop(0, "rgba(184, 255, 92, 0.2)");
+        glow.addColorStop(0.24, "rgba(157, 231, 70, 0.105)");
         glow.addColorStop(1, "rgba(157, 231, 70, 0)");
         context!.fillStyle = glow;
-        context!.fillRect(pointer.x - 190, pointer.y - 190, 380, 380);
+        context!.fillRect(pointer.x - 210, pointer.y - 210, 420, 420);
       }
 
       for (const particle of particles) {
@@ -79,18 +80,40 @@ export function ParticleField() {
       }
       context!.shadowBlur = 0;
 
+      if (pointer.x > 0 && pointer.y > 0) {
+        context!.beginPath();
+        context!.arc(pointer.x, pointer.y, 3.2, 0, Math.PI * 2);
+        context!.fillStyle = "rgba(221, 255, 167, 0.98)";
+        context!.shadowColor = "rgba(180, 255, 92, 1)";
+        context!.shadowBlur = 22;
+        context!.fill();
+        context!.beginPath();
+        context!.arc(pointer.x, pointer.y, 8, 0, Math.PI * 2);
+        context!.strokeStyle = "rgba(180, 255, 92, 0.62)";
+        context!.lineWidth = 1;
+        context!.stroke();
+        context!.shadowBlur = 0;
+      }
+
       for (let i = 0; i < particles.length; i += 1) {
         for (let j = i + 1; j < particles.length; j += 1) {
           const a = particles[i];
           const b = particles[j];
           const distance = Math.hypot(a.x - b.x, a.y - b.y);
           if (distance < 132) {
+            const midpointX = (a.x + b.x) / 2;
+            const midpointY = (a.y + b.y) / 2;
+            const pointerDistance = Math.hypot(midpointX - pointer.x, midpointY - pointer.y);
+            const interaction = Math.max(0, 1 - pointerDistance / 190);
             context!.beginPath();
             context!.moveTo(a.x, a.y);
             context!.lineTo(b.x, b.y);
-            context!.strokeStyle = `rgba(151, 208, 92, ${(1 - distance / 132) * 0.12})`;
-            context!.lineWidth = 0.7;
+            context!.strokeStyle = `rgba(178, 255, 93, ${(1 - distance / 132) * (0.14 + interaction * 0.48)})`;
+            context!.lineWidth = 0.7 + interaction * 1.05;
+            context!.shadowColor = "rgba(165, 255, 80, 0.92)";
+            context!.shadowBlur = interaction * 16;
             context!.stroke();
+            context!.shadowBlur = 0;
           }
         }
       }
