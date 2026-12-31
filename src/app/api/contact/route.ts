@@ -32,19 +32,19 @@ export async function POST(request: Request) {
   if (parsed.data.website) return NextResponse.json({ ok: true });
   const introduction = parsed.data;
 
-  const openaiKey = process.env.OPENAI_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY;
   const resendKey = process.env.RESEND_API_KEY;
   const recipient = process.env.CONTACT_TO_EMAIL;
   const sender = process.env.CONTACT_FROM_EMAIL;
-  if (!openaiKey || !resendKey || !recipient || !sender) {
+  if (!groqKey || !resendKey || !recipient || !sender) {
     return NextResponse.json({ error: "Email is not configured yet. Please try again later." }, { status: 503 });
   }
 
-  let draft: string;
+  let draft = "";
   try {
-    const openai = new OpenAI({ apiKey: openaiKey });
-    const completion = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+    const groq = new OpenAI({ apiKey: groqKey, baseURL: "https://api.groq.com/openai/v1" });
+    const completion = await groq.chat.completions.create({
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
       temperature: 0.55,
       max_tokens: 180,
       messages: [
@@ -55,17 +55,17 @@ export async function POST(request: Request) {
     draft = completion.choices[0]?.message.content?.trim() ?? "";
   } catch (error) {
     const details = error && typeof error === "object" ? error as { name?: unknown; status?: unknown; code?: unknown; type?: unknown } : {};
-    console.error("OpenAI confirmation generation failed", {
+    console.error("Groq confirmation generation failed", {
       name: error instanceof Error ? error.name : "UnknownError",
       status: details.status,
       code: details.code,
       type: details.type,
     });
-    return NextResponse.json({ error: "We couldn’t prepare the confirmation email. Please try again." }, { status: 502 });
+    draft = "";
   }
   if (!draft) {
-    console.error("OpenAI confirmation generation returned no text");
-    return NextResponse.json({ error: "We couldn’t prepare the confirmation email. Please try again." }, { status: 502 });
+    console.error("Groq confirmation generation returned no text; using standard confirmation");
+    draft = `Hello ${introduction.name},\n\nYour message has been recorded. Shaurya Maan will review your response and have a real conversation with you in a few days.\n\nBest,\nEamWor`;
   }
 
   const confirmation = `${draft}\n\nYour response has been recorded. Shaurya Maan will have a real conversation with you in a few days.`;
