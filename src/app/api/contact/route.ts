@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     draft = `Hello ${introduction.name},\n\nYour message has been recorded. Shaurya Maan will review your response and have a real conversation with you in a few days.\n\nBest,\nEamWor`;
   }
 
-  const confirmation = `${draft}\n\nYour response has been recorded. Shaurya Maan will have a real conversation with you in a few days.`;
+  const confirmation = draft;
   const resend = new Resend(resendKey);
   const safeName = htmlEscape(introduction.name);
   const safeEmail = htmlEscape(introduction.email);
