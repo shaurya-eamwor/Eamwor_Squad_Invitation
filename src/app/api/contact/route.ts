@@ -53,10 +53,20 @@ export async function POST(request: Request) {
       ],
     });
     draft = completion.choices[0]?.message.content?.trim() ?? "";
-  } catch {
+  } catch (error) {
+    const details = error && typeof error === "object" ? error as { name?: unknown; status?: unknown; code?: unknown; type?: unknown } : {};
+    console.error("OpenAI confirmation generation failed", {
+      name: error instanceof Error ? error.name : "UnknownError",
+      status: details.status,
+      code: details.code,
+      type: details.type,
+    });
     return NextResponse.json({ error: "We couldn’t prepare the confirmation email. Please try again." }, { status: 502 });
   }
-  if (!draft) return NextResponse.json({ error: "We couldn’t prepare the confirmation email. Please try again." }, { status: 502 });
+  if (!draft) {
+    console.error("OpenAI confirmation generation returned no text");
+    return NextResponse.json({ error: "We couldn’t prepare the confirmation email. Please try again." }, { status: 502 });
+  }
 
   const confirmation = `${draft}\n\nYour response has been recorded. Shaurya Maan will have a real conversation with you in a few days.`;
   const resend = new Resend(resendKey);
