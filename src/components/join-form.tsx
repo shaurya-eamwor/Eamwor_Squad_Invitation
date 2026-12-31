@@ -15,7 +15,7 @@ export function JoinForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not send your application.");
       setStatus("success");
-      setMessage("Your note is in. The EamWor crew will be in touch soon.");
+      setMessage("Thank you for reaching out. Shaurya will read your note and get back to you.");
       event.currentTarget.reset();
     } catch (error) {
       setStatus("error");
@@ -25,10 +25,11 @@ export function JoinForm() {
   return <form className="intake-form" onSubmit={submit}>
     <label htmlFor="name">YOUR NAME</label><input id="name" name="name" autoComplete="name" required minLength={2} maxLength={80} placeholder="How should we address you?" />
     <label htmlFor="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" />
-    <label htmlFor="experience">HOW DO YOU LIKE TO DIRECT AI?</label><select id="experience" name="experience" required defaultValue=""><option value="" disabled>Choose your current comfort level</option><option value="learning">I’m new to AI-directed building</option><option value="comfortable">I can describe a workflow and refine results</option><option value="coordinating">I’ve managed multi-step agent workflows</option></select>
-    <label htmlFor="message">WHAT OUTCOME DO YOU WANT TO CREATE?</label><textarea id="message" name="message" required minLength={10} maxLength={3000} rows={5} placeholder="Describe who it helps, what AI could handle, and what you would want to review..." />
+    <label htmlFor="perspective">WHICH PERSPECTIVE DO YOU BRING?</label><select id="perspective" name="perspective" required defaultValue=""><option value="" disabled>Choose the closest fit</option><option value="business_money">Business and money</option><option value="ai_workflows">AI workflows</option><option value="project_management">Project management</option><option value="system_design">System design</option><option value="other">Another perspective</option></select>
+    <label htmlFor="experience">HOW FAMILIAR ARE YOU WITH AI WORKFLOWS?</label><select id="experience" name="experience" required defaultValue=""><option value="" disabled>Choose what feels closest</option><option value="learning">I’m still learning</option><option value="comfortable">I’ve used AI to help with projects</option><option value="coordinating">I’ve managed multi-step AI workflows</option></select>
+    <label htmlFor="message">WHAT WOULD YOU LIKE TO EXPLORE TOGETHER?</label><textarea id="message" name="message" required minLength={10} maxLength={3000} rows={5} placeholder="Tell me what you know, what interests you, and how you might like to contribute..." />
     <div className="honeypot" aria-hidden="true"><label htmlFor="website">Leave this field empty</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
-    <button className="button button-primary submit-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending your note…" : "Send your application"}<span aria-hidden="true">↗</span></button>
-    <p className={`form-status ${status}`} aria-live="polite">{message || "We’ll only use your details to respond to this application."}</p>
+    <button className="button button-primary submit-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending your note…" : "Send your introduction"}<span aria-hidden="true">↗</span></button>
+    <p className={`form-status ${status}`} aria-live="polite">{message || "Your details will only be used to respond to your introduction."}</p>
   </form>;
 }

@@ -8,9 +8,10 @@ import { z } from "zod";
 export const runtime = "nodejs";
 export const maxDuration = 15;
 
-const applicationSchema = z.object({
+const introductionSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.email().max(254),
+  perspective: z.enum(["business_money", "ai_workflows", "project_management", "system_design", "other"]),
   experience: z.enum(["learning", "comfortable", "coordinating"]),
   message: z.string().trim().min(10).max(3000),
   website: z.string().max(0).optional(),
@@ -24,10 +25,10 @@ export async function POST(request: Request) {
   if (length > 12_000) return NextResponse.json({ error: "That message is too large." }, { status: 413 });
 
   let input: unknown;
-  try { input = await request.json(); } catch { return NextResponse.json({ error: "Please send a valid application." }, { status: 400 }); }
-  const parsed = applicationSchema.safeParse(input);
+  try { input = await request.json(); } catch { return NextResponse.json({ error: "Please send a valid introduction." }, { status: 400 }); }
+  const parsed = introductionSchema.safeParse(input);
   if (!parsed.success) return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
-  const application = parsed.data;
+  const introduction = parsed.data;
 
   const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -43,37 +44,37 @@ export async function POST(request: Request) {
   const forwardedFor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   const clientIp = request.headers.get("x-real-ip") || forwardedFor || "unknown";
   const redis = new Redis({ url: redisUrl, token: redisToken });
-  const limiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(5, "10 m"), prefix: "eamwor:application" });
+  const limiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(5, "10 m"), prefix: "eamwor:introduction" });
   try {
     const result = await limiter.limit(clientIp);
-    if (!result.success) return NextResponse.json({ error: "Please wait a little before sending another application." }, { status: 429, headers: { "Retry-After": String(Math.ceil((result.reset - Date.now()) / 1000)) } });
+    if (!result.success) return NextResponse.json({ error: "Please wait a little before sending another introduction." }, { status: 429, headers: { "Retry-After": String(Math.ceil((result.reset - Date.now()) / 1000)) } });
   } catch {
     return NextResponse.json({ error: "Applications are temporarily unavailable. Please try again later." }, { status: 503 });
   }
 
   const resend = new Resend(resendKey);
-  const safeName = htmlEscape(application.name);
-  const safeEmail = htmlEscape(application.email);
-  const safeMessage = htmlEscape(application.message).replace(/\r?\n/g, "<br />");
+  const safeName = htmlEscape(introduction.name);
+  const safeEmail = htmlEscape(introduction.email);
+  const safeMessage = htmlEscape(introduction.message).replace(/\r?\n/g, "<br />");
   const received = await resend.emails.send({
     from: sender,
     to: recipient,
-    replyTo: application.email,
-    subject: `EamWor builder application — ${application.name}`,
-    html: `<h2>New builder application</h2><p><b>Name:</b> ${safeName}<br /><b>Email:</b> ${safeEmail}<br /><b>Experience:</b> ${application.experience}</p><p><b>What they want to build or learn:</b></p><p>${safeMessage}</p>`,
-    text: `New builder application\nName: ${application.name}\nEmail: ${application.email}\nExperience: ${application.experience}\n\nWhat they want to build or learn:\n${application.message}`,
+    replyTo: introduction.email,
+    subject: `EamWor introduction — ${introduction.name}`,
+    html: `<h2>New introduction</h2><p><b>Name:</b> ${safeName}<br /><b>Email:</b> ${safeEmail}<br /><b>Perspective:</b> ${introduction.perspective.replaceAll("_", " ")}<br /><b>AI workflow experience:</b> ${introduction.experience}</p><p><b>What they would like to explore:</b></p><p>${safeMessage}</p>`,
+    text: `New introduction\nName: ${introduction.name}\nEmail: ${introduction.email}\nPerspective: ${introduction.perspective.replaceAll("_", " ")}\nAI workflow experience: ${introduction.experience}\n\nWhat they would like to explore:\n${introduction.message}`,
   });
-  if (received.error) return NextResponse.json({ error: "We couldn’t deliver your application right now. Please try again." }, { status: 502 });
+  if (received.error) return NextResponse.json({ error: "We couldn’t deliver your introduction right now. Please try again." }, { status: 502 });
 
   try {
     const qstash = new QStash({ token: qstashToken });
     await qstash.publishJSON({
       url: `${appUrl.replace(/\/$/, "")}/api/respond`,
       delay: "60s",
-      body: { name: application.name, email: application.email, message: application.message, experience: application.experience },
+      body: { name: introduction.name, email: introduction.email, message: introduction.message, perspective: introduction.perspective, experience: introduction.experience },
     });
   } catch {
-    return NextResponse.json({ error: "We received your note, but couldn’t schedule the confirmation email. Please contact the crew directly." }, { status: 502 });
+    return NextResponse.json({ error: "We received your note, but couldn’t schedule the confirmation email. Please email Shaurya directly." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

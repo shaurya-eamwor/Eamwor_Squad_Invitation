@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const links = [
-  ["The crew", "/about"],
-  ["Build targets", "/projects"],
-  ["Our stack", "/stack"],
+  ["Our approach", "/about"],
+  ["Ideas", "/projects"],
+  ["Perspectives", "/stack"],
 ] as const;
 
 export function SiteHeader() {
@@ -15,7 +15,7 @@ export function SiteHeader() {
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
       </nav>
-      <Link className="button button-small button-outline" href="/join">Claim a seat <span aria-hidden="true">↗</span></Link>
+      <Link className="button button-small button-outline" href="/join">Say hello <span aria-hidden="true">↗</span></Link>
     </header>
   );
 }

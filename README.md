@@ -1,6 +1,6 @@
 # EamWor Squad
 
-A Next.js App Router site for EamWor, a student AI-directed build crew. Members explain the outcome, manage context and priorities, direct AI through the work, and review what is ready to ship. A lightweight pointer-reactive canvas adds a green particle field; it caps particle count and pixel density and honors reduced-motion preferences.
+A Next.js App Router site for EamWor. The site introduces two ideas in exploration: personalized Maths and Science study support, and products that make money knowledge and psychology easier to understand. It invites people with experience in business and money, AI workflows, project management, and system design to get in touch. A lightweight pointer-reactive canvas adds a green particle field and honors reduced-motion preferences.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ The public pages work without credentials. The application API returns a friendl
 
 ## Application and delayed reply
 
-`POST /api/contact` validates the application with Zod, filters the honeypot field, applies a shared Upstash Redis rate limit, emails the crew through Resend, and schedules `/api/respond` through QStash with a 60-second delay. The callback verifies the QStash signature, drafts a short reply with OpenAI, and sends it to the applicant with the crew inbox BCC'd. Queue delivery is scheduled for 60 seconds after the application email succeeds; provider delivery can have small timing variance.
+`POST /api/contact` validates an introduction with Zod, filters the honeypot field, applies a shared Upstash Redis rate limit, emails Shaurya through Resend, and schedules `/api/respond` through QStash with a 60-second delay. The callback verifies the QStash signature, drafts a short polite reply with OpenAI, and sends it to the visitor with Shaurya BCC'd. Queue delivery is scheduled for 60 seconds after the introduction email succeeds; provider delivery can have small timing variance.
 
 ## Why the AI API key is needed
 
@@ -25,8 +25,10 @@ Configure these variables in `.env.local` for development and in **Vercel → Pr
 | Variable | Where to get it / purpose |
 | --- | --- |
 | `APP_URL` | Deployed public origin, currently `https://eamwor-squad-invitation.vercel.app` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public email link shown on the site; this is not a secret |
+| `NEXT_PUBLIC_YOUTUBE_URL` | Public YouTube channel link shown on the site; this is not a secret |
 | `RESEND_API_KEY` | Resend API key |
-| `CONTACT_TO_EMAIL` | Inbox that receives applications and the BCC copy |
+| `CONTACT_TO_EMAIL` | Inbox that receives introductions and the BCC copy |
 | `CONTACT_FROM_EMAIL` | Sender on a domain verified with Resend |
 | `OPENAI_API_KEY` | OpenAI API key for drafting the delayed response |
 | `OPENAI_MODEL` | Optional model name; defaults to `gpt-4o-mini` |
@@ -36,7 +38,7 @@ Configure these variables in `.env.local` for development and in **Vercel → Pr
 | `QSTASH_CURRENT_SIGNING_KEY` | Current QStash signing key |
 | `QSTASH_NEXT_SIGNING_KEY` | Next QStash signing key |
 
-Never commit `.env.local` or real credentials. `.env.example` contains placeholders only. The contact API requires Resend, Redis, QStash, and the site URL; the delayed callback also requires both QStash signing keys and OpenAI.
+Never commit `.env.local` or real credentials. `.env.example` contains service placeholders and the site's public contact links. The contact API requires Resend, Redis, QStash, and the site URL; the delayed callback also requires both QStash signing keys and OpenAI.
 
 ## Deploy
 

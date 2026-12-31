@@ -1,14 +1,15 @@
 export const business = {
   name: "EamWor Squad",
   shortName: "EAMWOR",
-  descriptor: "AI directed by people. Built for real outcomes.",
-  email: "",
+  descriptor: "Good ideas. Distinct perspectives. AI directed with care.",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "shaurya.eamwor2026@gmail.com",
+  youtubeUrl: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://www.youtube.com/@Solve-It-With-SaaS",
   context:
-    "EamWor Squad is a student-run AI-directed building crew. People explain the outcome they want, manage the work, and direct AI tools through the build. AI helps with research, planning, scaffolding, first-pass implementation, integration, and repetitive technical work. People stay responsible for the brief, priorities, review, verification, and decisions about what ships. The crew uses Python, APIs, data systems, and machine learning to build useful portfolio projects such as intelligent automation, AI workflow copilots, decision-support tools, and conversational products. It values clear specifications, thoughtful AI orchestration, peer review, and responsible verification. Beginners and experienced students are welcome.",
+    "EamWor Squad is developing ideas for useful websites and apps with people who bring different strengths. One idea is a personalized learning app for Maths and Science that helps learners understand concepts and solve problems through guided, adaptive study, making quality support more accessible alongside or instead of relying only on tuition. Another direction is a set of products that make money knowledge and psychology easier to understand and apply. The team welcomes people who understand business and money, AI workflows, project management, and system design. The role of a collaborator is to explain needs, manage and direct work, and use AI to help with execution while people review important decisions. These are ideas in development, not products currently available. Communicate politely and invite people to email EamWor or join its YouTube channel once those links are configured. Do not claim a launched product, verified learning outcomes, investment advice, or promised results.",
 };
 
 export const tracks = [
-  { id: "01", title: "AI workflow systems", detail: "Describe a process, direct an agent through it, and review each useful outcome.", tags: ["Agents", "Automation", "Human review"] },
-  { id: "02", title: "AI product prototypes", detail: "Shape helpful copilots and tools around real user needs and clear boundaries.", tags: ["Product thinking", "APIs", "User intent"] },
-  { id: "03", title: "Data and decision tools", detail: "Use AI to help turn complex information into transparent, checkable signals.", tags: ["Data", "Models", "Verification"] },
+  { id: "01", title: "Personalized Maths + Science", detail: "Explore an AI supported study app that adapts explanations and practice to each learner, helping them understand concepts and solve problems at their own pace.", tags: ["Education", "Personalized learning", "AI study support"] },
+  { id: "02", title: "Money, business + psychology", detail: "Explore accessible websites and apps that help people build practical understanding of money, business, and the psychology behind everyday decisions.", tags: ["Money knowledge", "Psychology", "Business"] },
+  { id: "03", title: "A team with complementary strengths", detail: "Bring together people who understand business and money, AI workflows, project management, and system design to shape ideas into thoughtful products.", tags: ["AI workflows", "Project management", "System design"] },
 ];
