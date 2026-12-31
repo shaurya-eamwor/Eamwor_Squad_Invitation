@@ -8,7 +8,7 @@ export const maxDuration = 15;
 const introductionSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().email().max(254),
-  subject: z.string().trim().min(4).max(120).regex(/^[^\\r\\n]+$/),
+  subject: z.string().trim().min(4).max(120).regex(/^[^\r\n]+$/),
   perspective: z.enum(["business_money", "ai_workflows", "project_management", "system_design", "other"]),
   experience: z.enum(["learning", "comfortable", "coordinating"]),
   message: z.string().trim().min(10).max(3000),
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   const safeName = htmlEscape(introduction.name);
   const safeEmail = htmlEscape(introduction.email);
   const safeSubject = htmlEscape(introduction.subject);
-  const safeMessage = htmlEscape(introduction.message).replace(/\\r?\\n/g, "<br />");
+  const safeMessage = htmlEscape(introduction.message).replace(/\r?\n/g, "<br />");
   const resend = new Resend(resendKey);
 
   try {
