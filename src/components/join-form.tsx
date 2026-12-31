@@ -8,7 +8,8 @@ export function JoinForm() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -16,7 +17,7 @@ export function JoinForm() {
       if (!response.ok) throw new Error(result.error || "Could not send your application.");
       setStatus("success");
       setMessage("Your message has been emailed to Shaurya. Your note is recorded; a reply can follow later.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
