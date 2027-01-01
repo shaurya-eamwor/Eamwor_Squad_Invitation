@@ -110,6 +110,14 @@ def excerpt(message_text: str) -> str:
     return clean[:150] + ("…" if len(clean) > 150 else "")
 
 
+def submitted_note(message_text: str) -> str:
+    match = re.search(
+        r"(?is)(?:^|\n)their message\s*:\s*(.*?)(?=\n\s*A fresh possibility|\Z)",
+        message_text,
+    )
+    return match.group(1).strip() if match else message_text
+
+
 def reply_content(name: str, note: str) -> tuple[str, str]:
     text = (
         f"Hi {name},\n\n"
@@ -248,7 +256,7 @@ def run(*, send: bool, limit: int) -> int:
 
         subject = headers.get("subject", "") or "Thank you for contacting EamWor"
         body = plain_body(message.get("payload", {})) or str(message.get("snippet", ""))
-        note_excerpt = excerpt(body)
+        note_excerpt = excerpt(submitted_note(body))
         name = first_name(reply_to, body)
         text, html = reply_content(name, note_excerpt)
         reply_subject = subject if subject.lower().startswith("re:") else f"Re: {subject}"
